@@ -1,0 +1,194 @@
+.wallpaper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 114px 12px 92px;
+  background-color: #d7e7c5;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(132, 204, 22, 0.18) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2399b47a' stroke-width='1.2' opacity='0.35'%3E%3Ccircle cx='24' cy='24' r='9'/%3E%3Cpath d='M65 18l8 14H57z'/%3E%3Cpath d='M94 28c6-8 14-2 10 6s-12 6-10-6z'/%3E%3Cpath d='M18 76c8-8 18 2 10 10s-18-2-10-10z'/%3E%3Cpath d='M58 64c4-6 12-6 16 0s-4 14-8 14-12-8-8-14z'/%3E%3Cpath d='M96 86l12-6-4 13z'/%3E%3C/g%3E%3C/svg%3E");
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.wallpaper::-webkit-scrollbar {
+  display: none;
+}
+
+.wallpaperDragging {
+  touch-action: none;
+  overflow-y: hidden;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  position: relative;
+  z-index: 2;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 14px;
+  padding: 2px 4px;
+  transition: background-color 0.18s ease, opacity 0.25s ease, max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s ease, padding 0.32s ease;
+  will-change: transform;
+  max-height: 160px;
+}
+
+.rowSelected {
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.rowDeleting {
+  animation: shatterOut 0.42s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  overflow: hidden;
+}
+
+@keyframes shatterOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px);
+    max-height: 120px;
+  }
+  45% {
+    opacity: 0.7;
+    transform: scale(0.92) rotate(-2.5deg) translateX(12px);
+    filter: blur(2px);
+    max-height: 120px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.55) rotate(4deg) translateY(-12px);
+    filter: blur(6px);
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.rowForwarding {
+  animation: flyToAvatar 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes flyToAvatar {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-110px, -280px, 0) scale(0.2);
+  }
+}
+
+.checkboxRail {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-right 0.24s ease;
+  flex-shrink: 0;
+}
+
+.checkboxRailVisible {
+  width: 32px;
+  opacity: 1;
+  margin-right: 6px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(15, 23, 42, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.checkboxChecked {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.38);
+}
+
+.bubbleWrap {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.bubbleWrapMe {
+  justify-content: flex-end;
+}
+
+.bubbleWrapIncoming {
+  justify-content: flex-start;
+}
+
+.bubble {
+  position: relative;
+  max-width: 82%;
+  padding: 8px 11px 6px;
+  border-radius: 16px;
+  font-size: 13.8px;
+  line-height: 1.35;
+  color: #0f172a;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.bubbleIncoming {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-left-radius: 5px;
+}
+
+.bubbleMe {
+  background: #EEFFDE;
+  border-bottom-right-radius: 5px;
+}
+
+.text {
+  word-wrap: break-word;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  float: right;
+  margin: 4px 0 -2px 8px;
+  font-size: 10.5px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.checks {
+  color: #16a34a;
+  font-weight: 700;
+  letter-spacing: -2px;
+  font-size: 11px;
+}

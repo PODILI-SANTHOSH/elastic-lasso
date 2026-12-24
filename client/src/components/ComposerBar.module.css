@@ -1,0 +1,118 @@
+.bar {
+  position: absolute;
+  bottom: 24px;
+  left: 12px;
+  right: 12px;
+  height: 54px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 27px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 8px 26px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  will-change: transform;
+}
+
+.composer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.iconBtn:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.iconBtn:active {
+  transform: scale(0.9);
+}
+
+.messagePill {
+  flex: 1;
+  height: 36px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 14px;
+  color: #64748b;
+  font-size: 14.5px;
+}
+
+.actionBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  animation: morphIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes morphIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.actionBtn {
+  flex: 1;
+  height: 38px;
+  border: none;
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.52);
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.actionBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.actionBtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.actionBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.deleteBtn {
+  color: #dc2626;
+}
