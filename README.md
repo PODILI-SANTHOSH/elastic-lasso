@@ -8,6 +8,14 @@
 
 ## 📸 Preview
 
+<p align="center">
+  <video src="docs/elastic-lasso.mp4" controls autoplay loop muted playsinline width="360"></video>
+</p>
+
+<p align="center">
+  <a href="docs/elastic-lasso.mp4">▶ Watch / Download Demo Video (MP4)</a>
+</p>
+
 | Chat View | Active Elastic Lasso |
 | :---: | :---: |
 | ![Chat View](docs/preview-chat.png) | ![Active Elastic Lasso](docs/preview-lasso.png) |
