@@ -1,8 +1,8 @@
 # Elastic Lasso — Telegram Multi-Select Gesture
 
-> **Built for [Telegram Designers × AI](http://t.me/designers?direct)** — working, ready-to-implement code rather than a static mockup or motion-only video.
+> **Concept & Working Implementation for [Telegram Designers × AI](https://t.me/designers/266)**
 
-**Elastic Lasso** is a 60fps interactive multi-select gesture prototype for a Telegram-style chat. Hold any message bubble to enter selection mode, sweep across messages with an elastic liquid-glass Bezier lasso, reverse to deselect, and trigger **Forward**, **Copy**, or **Delete** with real spring physics.
+**Elastic Lasso** reimagines multi-message selection in Telegram as a single fluid, one-handed gesture—replacing repetitive tap-by-tap checkboxes with an elastic liquid-glass lasso driven by real 60fps spring physics.
 
 ---
 
@@ -14,55 +14,28 @@
 
 ---
 
-## ✨ Key Features & Physics
+## 💡 What This Feature Solves
 
-- **60fps Single-Loop Engine:** All damped harmonic springs, Bezier curve control points, liquid-glass orb stretching, row bounces, particle sparks, and 3D camera tilt run inside a single `requestAnimationFrame` delta-time loop updating DOM/SVG/Canvas directly via refs (zero per-frame React re-renders).
-- **350ms Long-Press Entry:** Bubble compresses (`0.97 → 1` spring), selection checkboxes slide in along the left rail, the frosted header morphs to `N Selected + Cancel` with a rolling counter, and the composer morphs into a `Forward / Copy / Delete` action bar.
-- **Elastic Bezier Lasso & Liquid Glass Orb:**
-  - Connects the selection rail to the finger/cursor and **snaps straight** when dragged near the rail.
-  - Stretching liquid-glass orb displays the live selection count.
-- **Midpoint Crossing & Reverse-Deselect:**
-  - Crossing a message midpoint selects it; reversing back across it deselects it.
-  - Triggers an `8px` horizontal row bounce, frosted row tint, Canvas ripple + sparks, and a synthesized Web Audio tick.
-- **Release & Actions:**
-  - Lasso retracts with `stiffness: 400`, `damping: 28`, and pulses the action bar.
-  - **Delete** shatters selected bubbles and collapses the gap.
-  - **Forward** flies selected bubbles into the contact avatar.
-  - **Copy** copies selected message text and displays a frosted toast.
-- **Mouse & Touch Ready:** Built on unified Pointer Events for Chrome and Safari.
+Selecting multiple messages in a busy chat today requires long-pressing one message and then tapping each additional message individually. **Elastic Lasso** turns that into one continuous motion: hold, sweep, release, and act.
 
 ---
 
-## 🛠 Tech Stack & Structure
+## ⚙️ How It Works
 
-- **Frontend:** React 18 + Vite, plain CSS Modules (liquid glass, frosted pills, soft shadows, iPhone 16 Pro frame)
-- **Backend:** Node.js + Express (`GET /api/messages` serving 10 chat messages from JSON + production static serving)
+1. **Long-Press (350ms):** Pressing any message bubble gently compresses it (`0.97 → 1`), slides in the left selection rail, morphs the header into a rolling `N Selected + Cancel` pill, and transforms the composer into a `Forward / Copy / Delete` bar.
+2. **Elastic Bezier Lasso & Liquid-Glass Orb:** Dragging stretches a glowing Bezier tether from the selection rail to your finger/cursor with a liquid-glass count orb. Moving close to the rail snaps the tether straight for fast vertical sweeps.
+3. **Midpoint Crossing & Reverse-Deselect:** Sweeping across a message's vertical midpoint selects it with an `8px` horizontal bounce, frosted row tint, ripple + sparks, and a subtle tick. Reversing back across a message deselects it immediately.
+4. **Release & Actions:** Letting go snaps the lasso back (`stiffness: 400`, `damping: 28`) and pulses the action bar:
+   - **Forward** animates selected bubbles flying into the contact avatar.
+   - **Copy** copies the selected text and shows a frosted confirmation toast.
+   - **Delete** shatters selected bubbles and smoothly collapses the gap.
 
-```text
-├── client/
-│   ├── index.html
-│   ├── vite.config.js
-│   └── src/
-│       ├── components/        # PhoneFrame, ChatHeader, MessageList, LassoOverlay, ComposerBar, Toast
-│       ├── hooks/
-│       │   └── useLassoGesture.js
-│       ├── physics/
-│       │   └── spring.js
-│       ├── utils/
-│       │   └── sound.js
-│       └── data/
-│           └── fallbackMessages.js
-├── docs/
-│   ├── preview-chat.png
-│   └── preview-lasso.png
-├── server/
-│   ├── index.js
-│   └── data/
-│       └── messages.json
-├── scripts/
-│   └── dev.mjs
-└── package.json
-```
+---
+
+## 💎 Free vs. Telegram Premium Suggestion
+
+- **Free Members (Core Gesture):** Make the **Elastic Lasso** multi-select gesture, reverse-deselect, and standard action bar available to **all users**—improving everyday chat cleanup and forwarding speed across Telegram.
+- **Telegram Premium (Optional Polish):** Offer customizable **liquid-glass orb tints**, **particle spark styles** (e.g., Gold, Aurora, Monochrome), and **custom sound/haptic packs** as subtle Premium personalization perks.
 
 ---
 
@@ -72,12 +45,5 @@
 npm install && npm run dev
 ```
 
-- **Client (Vite):** `http://localhost:5173`
-- **API Server (Express):** `http://localhost:3001/api/messages`
-
-### Production Build
-
-```bash
-npm run build
-npm start
-```
+- **App:** `http://localhost:5173`
+- **Messages API:** `http://localhost:3001/api/messages`
