@@ -9,7 +9,7 @@
 ## 📸 Preview
 
 <p align="center">
-  <video src="docs/elastic-lasso.mp4" controls autoplay loop muted playsinline width="360"></video>
+  <img src="docs/elastic-lasso.gif" alt="Elastic Lasso Demo" width="380" />
 </p>
 
 <p align="center">
