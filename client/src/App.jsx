@@ -14,6 +14,7 @@ function sleep(ms) {
 }
 
 export default function App() {
+  const hideControls = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('clean');
   const [initialMessages, setInitialMessages] = useState(FALLBACK_MESSAGES);
   const [messages, setMessages] = useState(FALLBACK_MESSAGES);
   const [deletingIds, setDeletingIds] = useState(() => new Set());
@@ -341,11 +342,13 @@ export default function App() {
         />
       </PhoneFrame>
 
-      <DemoControls
-        autoPlaying={autoPlaying}
-        onAutoPlay={handleAutoPlay}
-        onReset={handleReset}
-      />
+      {!hideControls && (
+        <DemoControls
+          autoPlaying={autoPlaying}
+          onAutoPlay={handleAutoPlay}
+          onReset={handleReset}
+        />
+      )}
     </>
   );
 }

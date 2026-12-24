@@ -6,6 +6,14 @@
 
 ---
 
+## 📸 Preview
+
+| Chat View | Active Elastic Lasso |
+| :---: | :---: |
+| ![Chat View](docs/preview-chat.png) | ![Active Elastic Lasso](docs/preview-lasso.png) |
+
+---
+
 ## ✨ Key Features & Physics
 
 - **60fps Single-Loop Engine:** All damped harmonic springs, Bezier curve control points, liquid-glass orb stretching, row bounces, particle sparks, and 3D camera tilt run inside a single `requestAnimationFrame` delta-time loop updating DOM/SVG/Canvas directly via refs (zero per-frame React re-renders).
@@ -22,7 +30,6 @@
   - **Forward** flies selected bubbles into the contact avatar.
   - **Copy** copies selected message text and displays a frosted toast.
 - **Mouse & Touch Ready:** Built on unified Pointer Events for Chrome and Safari.
-- **Auto-Play Demo:** Replays the full gesture sequence (long-press 3rd message → sweep 6 → reverse 1 → release → Delete) with a subtle 3D camera tilt using the exact same gesture engine as live input.
 
 ---
 
@@ -36,7 +43,7 @@
 │   ├── index.html
 │   ├── vite.config.js
 │   └── src/
-│       ├── components/        # PhoneFrame, ChatHeader, MessageList, LassoOverlay, ComposerBar, DemoControls, Toast
+│       ├── components/        # PhoneFrame, ChatHeader, MessageList, LassoOverlay, ComposerBar, Toast
 │       ├── hooks/
 │       │   └── useLassoGesture.js
 │       ├── physics/
@@ -45,6 +52,9 @@
 │       │   └── sound.js
 │       └── data/
 │           └── fallbackMessages.js
+├── docs/
+│   ├── preview-chat.png
+│   └── preview-lasso.png
 ├── server/
 │   ├── index.js
 │   └── data/
@@ -71,11 +81,3 @@ npm install && npm run dev
 npm run build
 npm start
 ```
-
----
-
-## 🎥 Recording the Demo
-
-1. Open `http://localhost:5173` in Chrome or Safari.
-2. Click **Auto-Play Demo** (bottom right) to watch the automated 60fps gesture sequence, or long-press any bubble to test live with mouse or touch.
-3. Click **Reset Demo** at any time to restore all 10 messages.
